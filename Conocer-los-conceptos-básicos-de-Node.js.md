@@ -81,7 +81,7 @@ setInterval(() => {
 console.log('Tercera instrucción');
 ```
 
-Se ejecuta nuestra primera instrucción síncrona, la seguda se manda al **Thread Pool** como un proceso asíncrono que se ira corriendo cada segundo, y se ejecuta nuestra tercera instrucción síncrona.
+Se ejecuta nuestra primera instrucción síncrona, la segunda se manda al **Thread Pool** como un proceso asíncrono que se ira corriendo cada segundo, y se ejecuta nuestra tercera instrucción síncrona.
 
 Esto dará como resultado que se termine 1 y 3 instrucción, pero la segunda se ira repitiendo una y otra vez, sin embargo en algun punto de ese proceso pueden haber líneas que generen error, y si no se les da un buen manejo van a romper nuestro hilo principal.
 
@@ -89,7 +89,7 @@ Esto pasa porque en momento de compilación no se identifica estos problemas sin
 
 ## Variables de entorno
 
-Cuando tenemos información protegida, que esta por fuera de nuestro código trabajamos con variables de entorno.
+Cuando tenemos información protegida, que está por fuera de nuestro código trabajamos con variables de entorno.
 
 Así que lo que hacemos es inyectar información externa a nuestro proceso:
 
@@ -118,9 +118,9 @@ Mi web es: DagoGres.com
 ## Herramientas para ser más felices: Nodemon y PM2
 
 ### Nodemon
-Nodemon es una herramienta que nos permite ejecutar nuestros archivos de forma automatica tan pronto detecta cambios.
+Nodemon es una herramienta que nos permite ejecutar nuestros archivos de forma automática tan pronto detecta cambios.
 
-Para trabajar con el solo hay que instalar un dependecia:
+Para trabajar con él solo hay que instalar un dependecia:
 
 ```npm
 sudo npm install -g nodemon
@@ -130,4 +130,4 @@ Ahora podemos correr nuestro código con esta herramienta en lugar de `node file
 
 ### PM2
 
-Es una herramienta mucho más robusta que Nodemon, pero esta orientada a producción, te permite una gran varaiedad de cosas entre estas levantar todo si llegase ha ocurrir un error, es una herramienta muy completa, toda la información en [PM2](https://pm2.keymetrics.io/)
+Es una herramienta mucho más robusta que Nodemon, pero está orientada a producción, te permite una gran variedad de cosas entre estas levantar todo si llegase a ocurrir un error, es una herramienta muy completa, toda la información en [PM2](https://pm2.keymetrics.io/)
