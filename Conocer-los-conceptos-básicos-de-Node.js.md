@@ -87,3 +87,31 @@ Esto dará como resultado que se termine 1 y 3 instrucción, pero la segunda se 
 
 Esto pasa porque en momento de compilación no se identifica estos problemas sino que lo hace en ejecución, como podemos ver en el código donde `z` no está definido.
 
+## Variables de entorno
+
+Cuando tenemos información protegida, que esta por fuera de nuestro código trabajamos con variables de entorno.
+
+Así que lo que hacemos es inyectar información externa a nuestro proceso:
+
+```javascript
+let nombre = process.env.NOMBRE || 'NN';
+let web = process.env.WEB || 'no tengo web';
+
+console.log("Hola " + nombre);
+console.log('Mi web es: ' + web);
+```
+
+Si corremos desde consola este archivo con `node nameFile.js` veremos esto:
+
+```
+Hola NN
+Mi web es: no tengo web
+```
+
+Pero si lo corremos así `NOMBRE=Daniel WEB=DagoGres.com node nameFile.js` veremos esto:
+
+```
+Hola Daniel
+Mi web es: DagoGres.com
+```
+
