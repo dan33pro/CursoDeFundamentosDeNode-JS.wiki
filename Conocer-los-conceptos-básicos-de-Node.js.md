@@ -115,3 +115,19 @@ Hola Daniel
 Mi web es: DagoGres.com
 ```
 
+## Herramientas para ser más felices: Nodemon y PM2
+
+### Nodemon
+Nodemon es una herramienta que nos permite ejecutar nuestros archivos de forma automatica tan pronto detecta cambios.
+
+Para trabajar con el solo hay que instalar un dependecia:
+
+```npm
+sudo npm install -g nodemon
+```
+
+Ahora podemos correr nuestro código con esta herramienta en lugar de `node fileName.js` `nodemon fileName.js` esto para nuestro entorno de desarrollo.
+
+### PM2
+
+Es una herramienta mucho más robusta que Nodemon, pero esta orientada a producción, te permite una gran varaiedad de cosas entre estas levantar todo si llegase ha ocurrir un error, es una herramienta muy completa, toda la información en [PM2](https://pm2.keymetrics.io/)
