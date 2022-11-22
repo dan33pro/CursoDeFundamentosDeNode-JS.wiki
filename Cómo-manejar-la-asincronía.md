@@ -137,3 +137,20 @@ saludo(myName)
 Mucho más legible y sencillo de trabajar.
 
 > Si alguna promesa en la cadena de `.then` devuelve un reject esto ira directamente al `.catch` evitando que el error se propague.
+
+## Async/await
+
+Esta es la nueva sintaxis para trabajar con procesos asincronos, ahora vamos a usar nuestras funciones `saludo`, `hablar` y `despedida` con esta sintaxis, para esto creamos una función:
+```js
+async function main() {
+    let nombre = await saludo('Daniel');
+    await hablar();
+    await hablar();
+    await hablar();
+    await despedida(nombre);
+    console.log('Terminamos');
+}
+
+console.log('Empezamos');
+main();
+```
