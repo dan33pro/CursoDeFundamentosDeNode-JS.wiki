@@ -72,7 +72,7 @@ Con console podemos imprimir todo tipo de información, estos son los principale
     - `console.info`
 2. Alertas:
     - `console.error`
-    - `console. Warn`
+    - `console.warn`
 3. Utilidades:
     - `console.goup` y `console.groupEnd`
     - `console.table`
