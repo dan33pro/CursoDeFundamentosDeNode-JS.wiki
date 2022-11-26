@@ -102,10 +102,7 @@ function despedirse() {
     console.log('Adios ' + usuario.name + ' :)');
 }
 
-```
-
-```js
-
+export default { saludar, registrar, despedirse, usuario };
 ```
 
 Y en el archivo donde los queremos usar, cambia la forma de importar, en su lugar sería:
