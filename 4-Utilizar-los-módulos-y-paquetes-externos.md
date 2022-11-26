@@ -75,8 +75,6 @@ myModule.despedirse();
 
 La nueva sintaxis que se implemento es así, supongamos que tenemos un archivo `my-module.mjs` con nuestro modulo, y otro `index.mjs` donde lo queremos usar.
 
-> La extensión **.mjs** no es obligatoria pero sí que es una buena práctica.
-
 En el primero tendremos nuestras funciones y atributos tal cual, pero la forma de exportar cambia:
 
 ```mjs
@@ -117,3 +115,6 @@ myModule.registrar();
 console.log(myModule.usuario);
 myModule.despedirse();
 ```
+
+## Módulos útiles
+
