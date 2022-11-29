@@ -118,3 +118,72 @@ myModule.despedirse();
 
 ## Módulos útiles
 
+### bcrypt
+
+Es una es una función de hashing de contraseñas diseñada por Niels Provos y David Mazières, basada en el cifrado Blowfish, con este módulo podemos cifrar contraseñas para no tenerlas directamente, así como ver si una cadena puede o no generar cierto hash.
+
+```npm
+npm install bcrypt
+```
+
+- `.hash`: Recibe una contraseña, un número de ciclos, y una arrow function, devuelve un hash.
+- `.compare`: Recibe una contraseña, un hash, y una arrow function, devuelve un boolean.
+- etc.
+
+### moment
+
+Es un paquete de JavaScript que facilita el análisis, validación, manipulación y visualización de la fecha y hora en JavaScript. Este permite mostrar fechas en un formato legible por humanos según su ubicación.
+
+```npm
+npm install moment
+```
+
+- `.moment()`: Crea una instancia de moment
+- `.toString()`: Devuelve un string con la fecha y hora de acuerdo a una zona horaría.
+- `.format()`: Nos permite obtener la fecha y hora con el formato que necesitemos.
+- etc.
+
+### sharp
+
+Nos permite convertir imágenes grandes en formatos comunes a imágenes JPEG, PNG, WebP, GIF y AVIF más pequeñas y fáciles de usar de diferentes dimensiones.
+
+```npm
+npm install sharp
+```
+
+- `.resize()`: Recibe dimensiones para redimensionar una imagen.
+- `.toFile()`: Recibe el nombre y extensión de salida de la imagen.
+- `.grayscale()`: Pasa la imagen a una escala de grises.
+- etc. 
+
+> Estos módulos los podemos importar tanto con require como con import.
+
+**Datos en memoria**
+- Es más rápido, debido a la distancia entre la CPU y la memoria RAM, se usa para leer y escribir información de manera rápida.
+- La información se guarda de forma temporal.
+
+**Datos almacenados**
+- Permite almacenar mayor información, pero se gestiona de forma más lenta que la RAM, los tiempos de lectura y escritura son más lentos.
+- Para poder almacenar información que parece que se va a gestionar rápido, pero a medida del tiempo se queda en memoria, se puede mandar al disco duro y liberar la memoria.
+
+## Buffers
+
+Un buffer es un espacio de memoria (en la memoria ram), en el que se almacenan datos de manera temporal.
+
+Es la forma más cruda en la que se pueden almacenar los datos. (Se guardan en bytes y no se especifica el tipo de dato).
+
+> En la consola, los datos se muestran en formato hexadecimal.
+
+### Como usar los Buffers
+
+1. Para crear un Buffer vacío solo reservando el espacio en memoria usamos `Buffer.alloc()`, que recibe el número de bytes a reservar.
+2. Para grabar información en el Buffer usamos `Buffer.from()`, que recibe la información que deseamos almacenar en él, puede ser lo que necesitemos, datos primitivos u objetos.
+3. Si es un Buffer con un string, `.toString()` te devuelve la cadena que esta alamacenada en ese Buffer.
+4. Podemos modificar los bytes del Buffer uno a uno, como un array, ejemplo del abecedario:
+```js
+let abc = Buffer.alloc(26);
+for (let i = 0; i< 26; i++) {
+    abc[i] = i + 97;
+}
+```
+> Se le asigna el ASCCI
