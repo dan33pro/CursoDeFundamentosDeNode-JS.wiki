@@ -234,3 +234,15 @@ readStream.on('end', () => console.log(data));
 ```
 
 ### Stream de escritura
+
+Mediante la salida estándar del sistema stdout se puede generar un buffer de escritura, pero no tiene estructura por sí mismo.
+
+Esta función, por ejemplo, realiza esta operación:
+```js
+function escrituraDirecta(array = ['Hola', 'Que', 'Tal \n']) {
+    array.forEach(item => process.stdout.write(item + " "));
+}
+escrituraDirecta("Como van mundo".split(" "));
+```
+
+### 
