@@ -158,6 +158,8 @@ npm install sharp
 
 > Estos módulos los podemos importar tanto con require como con import.
 
+## Datos almacenados vs en memoria
+
 **Datos en memoria**
 - Es más rápido, debido a la distancia entre la CPU y la memoria RAM, se usa para leer y escribir información de manera rápida.
 - La información se guarda de forma temporal.
