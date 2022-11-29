@@ -187,3 +187,50 @@ for (let i = 0; i< 26; i++) {
 }
 ```
 > Se le asigna el ASCCI
+
+## Streams
+
+Se refiere al paso de datos entre 2 puntos. Existen varios tipos de stream:
+
+- **Stream de lectura**: Es donde existe un origen y el stream se encarga de traer datos y podemos gestionarlos como deseemos.
+- **Stream de escritura**: Es donde tengo datos y mediante el stream mando datos a un destino concreto.
+- **Stream de doble sentido (lectura y escritura)**: Cumple la función de los dos anteriores.
+
+Los streams los usamos para trabajar con grandes cantidades de información, puede ser un video ejemplo, donde no necesitamos toda la información al tiempo si no que la vamos necesitando por partes, en otras palabras, paquetes.
+
+### Stream de lectura
+
+1. Lo primero es importar el módulo **fs**(File System):
+```js
+const fs = require('fs');
+```
+
+2. Luego de esto, se debe obtener los datos del archivo en un buffer a medida que se van recibiendo paquetes, tiene que ser a través de `createReadStream` para que se realice por paquetes.
+```js
+let readStream = fs.createReadStream(__dirname + '/input.txt');
+```
+
+> Este sera nuestro Stream
+
+3. Como trabajamos en este caso con un archivo de texto podemos usar `.setEncoding()`, para trabajar más fácil con la información en nuestro buffer sin tener que recurrir a `.toString()`.
+```js
+readStream.setEncoding('utf-8');
+```
+
+> El formato de codificación es UTF-8
+
+4. Utilizando los métodos del stream, se debe escuchar el evento 'data' que permite saber cuándo llega nueva información.
+```js
+let data = "";
+readStream.on('data', (chunk) => {
+        data += chunk;
+    });
+```
+> Este **chunk** son buffers decodificados, por lo que ya aplicamos el `setEncodding`
+
+5. Para saber cuándo se termina de recibir la información, se hace lo siguiente.
+```js
+readStream.on('end', () => console.log(data));
+```
+
+### Stream de escritura
