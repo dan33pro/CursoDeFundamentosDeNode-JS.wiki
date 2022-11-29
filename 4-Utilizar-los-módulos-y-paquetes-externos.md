@@ -245,4 +245,42 @@ function escrituraDirecta(array = ['Hola', 'Que', 'Tal \n']) {
 escrituraDirecta("Como van mundo".split(" "));
 ```
 
-### 
+### Transform(Stream Duplex)
+
+Los flujos de transformación son flujos dúplex donde la salida está relacionada de alguna manera con la entrada, estos Streams realizan las dos tareas que hacen los dos anteriores, lectura y escritura, para usarlos es necesario;
+
+1. Importar el módulo `stream`:
+```js
+const stream = require('stream');
+```
+
+De este módulo nos interesa la Clase **Transform** que usaremos para traer las funciones de nuestro **Stream Duplex**, y que modificaremos en nuestra propia clase para cambiar el comportamiento de escritura según lo necesitemos.
+
+2. Creamos nuestra Clase que hereda de **Transform**:
+```js
+const Transform = stream.Transform;
+class UpperCase extends Transform {
+    constructor() {
+        super();
+        Transform.call(this);
+    }
+    _transform = (chunk, codif, cb) => {
+        let chunkUpperCase = chunk.toString().toUpperCase();
+        this.push(chunkUpperCase);
+        cb();
+    };
+}
+```
+
+> Con la propiedad `_transform` cambiamos el comportamiento de escritura, en este caso cada **Buffer** que recibe lo decodificamos a String y lo ponemos en mayúscula.
+
+3. Para usar esta clase a nuestro Stream de lectura le pasamos el comportamiento que necesitamos para el a través de `.pipe()`, método que recibe en primer lugar una instancia de nuestra clase extendida, en este caso `UpperCase`, y luego el Buffer de salida:
+```js
+function streamDobleDireccion(myStream = readStream) {
+    let mayus = new UpperCase();
+
+    myStream
+        .pipe(mayus)
+        .pipe(process.stdout);
+}
+```
