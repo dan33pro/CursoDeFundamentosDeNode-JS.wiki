@@ -46,3 +46,37 @@ chrome://inspect
 ```
 edge://inspect
 ```
+
+## Error First Callbacks
+
+Un patrón que se sigue siempre en cualquier lenguaje y programa de devs es Error First Callbacks, esto quiere decir que siempre que tengamos un callback el primer parámetro debería ser el error.
+
+> Esto se usa por la convención de que todo puede fallar.
+
+En un contexto síncrono suele usarse `throw err` para disparar el error y capturarlo con un `try catch`, pero en un contexto asíncrono esto no va a funcionar, de ahí la necesidad de esta convención:
+
+### Ejemplo:
+
+```js
+function asíncrona(callback) {
+    setTimeout(() => {
+        try {
+            let a = 5 + x;
+            callback(null, a);
+        } catch (error) {
+            callback(error);
+        }
+    }, 1000);
+}
+
+asincrona((err, dato) => {
+    if (err) {
+        console.error('Tenemos un error');
+        console.error(err);
+        return false;
+    }
+
+    console.log('Todo está en orden, el dato es: ' + dato);
+});
+```
+
