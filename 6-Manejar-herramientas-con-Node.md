@@ -1,0 +1,81 @@
+## Scraping
+
+Web scraping es una técnica utilizada mediante programas de software para extraer información de sitios web. Usualmente, estos programas simulan la navegación de un humano en la World Wide Web ya sea utilizando el protocolo HTTP manualmente, o incrustando un navegador en una aplicación.
+
+### Como usar en Node
+
+1. Para esto primero iniciamos con `npm`.
+```npm
+npm i -y
+```
+
+2. Luego agregamos la dependencia de `puppeteer`.
+```npm
+npm i puppeteer
+```
+
+3. Ya con esto en el archivo de JavaScript donde necesitemos hacer **Scrapping** importamos la dependencia.
+```js
+const puppeteer = require('puppeteer');
+```
+
+> Si no sabes que es una **IIFE** [aquí lo tienes](#immediately-invoked-function-expression(iife))
+
+### Métodos de puppeteer
+
+1. `puppeteer.launch()`: Este retorna una promesa con respuesta `puppeteer.Browser`, básicamente nos abre un navegador, si le pasamos como parámetro el siguiente objeto la ventana será visible `{ headless: false }`, la usamos así:
+```js
+const browser = await puppeteer.launch({ headless: false });
+```
+
+2. `newPage()`: Este método también retorna una promesa con respuesta `puppeteer.Page`, crea una nueva pestaña, la usamos junto con nuestro navegador:
+```js
+const page = await browser.newPage();
+```
+
+3. `goto()`: Este también retorna una promesa con respuesta `puppeteer.HTTPResponse | null`, y redirige una pestaña a un sitio, recibe por parámetro una url, y se usa junto a una page:
+```js
+await page.goto('https://es.wikipedia.org/wiki/Node.js');
+```
+
+4. `evaluate()`: La promesa nos devuelve un String, en esencia nos permite ejecutar scripts dentro de la consola del navegador, por lo que con el podemos obtener la información que necesitemos del sitio:
+ ```js
+var titulo1 = await page.evaluate(() => {
+    const h1 = document.querySelector('h1');
+    console.log(h1.innerHTML);
+
+    return h1.innerHTML;
+});
+```
+
+5. `close()`: Este método cierra la ventana del navegador:
+```js
+browser.close();
+```
+
+### WSL
+
+> Tener esto en cuenta si tienes un error como: `error  while loading shared libraries: libatk-1.0.so.0: cannot open shared object file: No such file or directory`
+
+Para trabajar con WSL puede llegar a ser necesario instalar unas dependencias en tu distribución de Ubuntu, para esto puedes correr:
+```apt
+sudo apt-get install -y libgbm-dev
+```
+
+Si con esto no basta
+```apt
+sudo apt-get install -yq --no-install-recommends libasound2 libatk1.0-0 libc6 libcairo2 libcups2 libdbus-1-3 libexpat1 libfontconfig1 libgcc1 libgconf-2-4 libgdk-pixbuf2.0-0 libglib2.0-0 libgtk-3-0 libnspr4 libpango-1.0-0 libpangocairo-1.0-0 libstdc++6 libx11-6 libx11-xcb1 libxcb1 libxcursor1 libxdamage1 libxext6 libxfixes3 libxi6 libxrandr2 libxrender1 libxss1 libxtst6 libnss3
+```
+
+Actualmente ya podemos lanzar ventanas en WSL, por lo que ya no es necesario las flag que desactivan la gpu ni otras soluciones engorrosas que se usaban antes.
+
+#### Immediately invoked function expression(IIFE)
+
+Las funciones auto ejecutables son funciones que se tratan como expresión para ejecutarse:
+```js
+(() => {
+   console.log('Hola');
+})();
+```
+
+> Para tratarla como expresión la encerramos en paréntesis, y ahora abrimos y cerramos paréntesis como si se tratara de una función.
