@@ -19,7 +19,7 @@ npm i puppeteer
 const puppeteer = require('puppeteer');
 ```
 
-> Si no sabes que es una **IIFE** [aquí lo tienes](#immediately-invoked-function-expression(iife))
+> Si no sabes que es una **IIFE** [aquí lo tienes](#immediately-invoked-function-expression)
 
 ### Métodos de puppeteer
 
@@ -69,7 +69,7 @@ sudo apt-get install -yq --no-install-recommends libasound2 libatk1.0-0 libc6 li
 
 Actualmente ya podemos lanzar ventanas en WSL, por lo que ya no es necesario las flag que desactivan la gpu ni otras soluciones engorrosas que se usaban antes.
 
-#### Immediately invoked function expression(IIFE)
+#### Immediately invoked function expression
 
 Las funciones auto ejecutables son funciones que se tratan como expresión para ejecutarse:
 ```js
@@ -79,3 +79,5 @@ Las funciones auto ejecutables son funciones que se tratan como expresión para 
 ```
 
 > Para tratarla como expresión la encerramos en paréntesis, y ahora abrimos y cerramos paréntesis como si se tratara de una función.
+
+Sí vienes con el atajo de arriba, [regresa](#como-usar-en-node)
