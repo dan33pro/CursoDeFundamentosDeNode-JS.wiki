@@ -77,3 +77,8 @@ Las funciones auto ejecutables son funciones que se tratan como expresión para 
 ```
 
 > Para tratarla como expresión la encerramos en paréntesis, y ahora abrimos y cerramos paréntesis como si se tratara de una función.
+
+Este tipo de función puede resultar util para hacer **Scrapping** con Node, ya que podemos hacerla asíncrona con `async` la arrow function, y como los métodos que explicamos anteriormente retornan promesas resulta fácil esperar sus respuestas.
+
+## Automatización de procesos
+
