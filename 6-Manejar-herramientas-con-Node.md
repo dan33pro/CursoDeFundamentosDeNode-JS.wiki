@@ -82,3 +82,53 @@ Este tipo de función puede resultar util para hacer **Scrapping** con Node, ya 
 
 ## Automatización de procesos
 
+### Que es gulp.js? 
+
+Es una herramienta de construcción en JavaScript construida sobre flujos de nodos. Estos flujos facilitan la conexión de operaciones de archivos a través de canalizaciones. Gulp lee el sistema de archivos y canaliza los datos disponibles de un complemento de un solo propósito a otro a través del .pipe()operador, haciendo una tarea a la vez. Los archivos originales no se ven afectados hasta que se procesan todos los complementos. Se puede configurar para modificar los archivos originales o para crear nuevos. Esto otorga la capacidad de realizar tareas complejas mediante la vinculación de sus numerosos complementos. Los usuarios también pueden escribir sus propios complementos para definir sus propias tareas.
+
+### Uso básico
+
+1. En donde tenemos el proyecto corremos `npm init -y` si es necesario, sino omitir.
+2. Agregamos las siguientes dependencias.
+
+```npm
+npm i gulp gulp-server-livereload
+```
+
+3. Creamos nuestro archivo de gestión de tareas `gulpfile.js`, en nuestro caso vamos a agregar dentro de el:
+
+```js
+const gulp = require('gulp');
+const server = require('gulp-server-livereload');
+
+gulp.task('build', (cb) => {
+    console.log('Contruyendo el sitio');
+    setTimeout(cb, 1000);
+});
+
+gulp.task('serve', (cb) => {
+    gulp.src('www')
+        .pipe(server({
+            livereload: true,
+            open: true,
+        }));
+});
+
+gulp.task('default', gulp.series('build', 'serve'));
+```
+
+> Dos tareas individuales y una por defecto que hace las dos juntas.
+
+4. Agregamos los scripts necesarios en nuestro `package.json`:
+```json
+"scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "gulp build",
+    "serve": "gulp serve",
+    "start": "gulp"
+  }
+```
+
+5. Creamos una carpeta `www` a nivel de la raíz con un `index.html` dentro, con esto ya podemos lanzar nuestra construcción hipotética del sitio, y lanzamos un servidor local para visualizar.
+
+> livereload: true || No es compatible con WSL actualmente.
