@@ -132,3 +132,86 @@ gulp.task('default', gulp.series('build', 'serve'));
 5. Creamos una carpeta `www` a nivel de la raíz con un `index.html` dentro, con esto ya podemos lanzar nuestra construcción hipotética del sitio, y lanzamos un servidor local para visualizar.
 
 > livereload: true || No es compatible con WSL actualmente.
+
+## Electron
+
+Es un framework de código abierto creado por Cheng Zhao, y ahora desarrollado por GitHub. Permite el desarrollo de aplicaciones gráficas de escritorio usando componentes del lado del cliente y del servidor originalmente desarrolladas para aplicaciones web: Node.js del lado del servidor y Chromium como interfaz.
+
+### Como usar
+
+1. En nuestro proyecto corremos `npm init -y` de ser necesario.
+2. Agregamos la dependencia de electron con:
+```npm
+npm i electron
+```
+3. Creamos un sitio web, para este ejemplo nuestro `index.html` tendrá:
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Electron</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .welcome {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 600px;
+            height: 300px;
+            border-radius: 6px;
+            border: 1px solid orange;
+            box-shadow: 6px 6xp 6px black;
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome">
+        <h1>Soy una aplicación de escritorio</h1>
+    </div>
+</body>
+</html>
+```
+4. Creamos nuestro `index.js` con la siguiente importación:
+```js
+const { app, BrowserWindow } = require('electron');
+```
+
+5. Agregamos nuestra función de construcción de la ventana:
+```js
+let mainWindow;
+
+function createWindow() {
+    mainWindow = new BrowserWindow({
+        width:800,
+        height:600,
+    });
+
+    mainWindow.loadFile('index.html');
+}
+```
+6. Para saber cuándo la podemos ejecutar, tendremos que escuchar el siguiente evento:
+```js
+app.on('ready', createWindow);
+```
+7. Agregamos el srcipt a nuestro `package.json`:
+```json
+"scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron ."
+  }
+```
+> El `.` es la ruta tener en cuenta dependiendo del proyecto
